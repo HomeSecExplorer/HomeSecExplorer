@@ -9,10 +9,13 @@ This is the **official index** of Ansible roles maintained by **HomeSecExplorer*
 ## Roles
 
 - [pihole](https://github.com/HomeSecExplorer/ansible-role-pihole)
-- [cloudflared](https://github.com/HomeSecExplorer/ansible-role-cloudflared)
 - [sshaudit](https://github.com/HomeSecExplorer/ansible-role-sshaudit)
 - [autoupdate](https://github.com/HomeSecExplorer/ansible-role-autoupdate)
 - [gitlab](https://github.com/HomeSecExplorer/ansible-role-gitlab)
+
+### Archived Roles
+
+- [cloudflared](#cloudflared)
 
 ---
 
@@ -27,36 +30,13 @@ This is the **official index** of Ansible roles maintained by **HomeSecExplorer*
 
 **What it does**
 
-- Installs, configures, and manages **Pi-hole v6.x** for homelabs.
+- Installs, configures, and manages **Pi-hole v6.x**.
 - Full lifecycle setup (service, config, and common homelab defaults).
-- Works great with the [HomeSecExplorer.cloudflared](#cloudflared) role as a DoH upstream.
 
 **Links**
 
 - [GitHub](https://github.com/HomeSecExplorer/ansible-role-pihole)
 - [Galaxy](https://galaxy.ansible.com/ui/standalone/roles/HomeSecExplorer/pihole/)
-
----
-
-### cloudflared
-
-[![CI](https://github.com/HomeSecExplorer/ansible-role-cloudflared/actions/workflows/ci.yml/badge.svg)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/HomeSecExplorer/ansible-role-cloudflared)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/releases)
-[![Galaxy downloads](https://img.shields.io/ansible/role/d/HomeSecExplorer/cloudflared?label=Galaxy%20downloads)](https://galaxy.ansible.com/ui/standalone/roles/HomeSecExplorer/cloudflared/)
-[![Stars](https://img.shields.io/github/stars/HomeSecExplorer/ansible-role-cloudflared)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/stargazers)
-[![Issues](https://img.shields.io/github/issues/HomeSecExplorer/ansible-role-cloudflared)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/issues)
-[![PRs](https://img.shields.io/github/issues-pr/HomeSecExplorer/ansible-role-cloudflared)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/pulls)
-
-**What it does**
-
-- Installs and configures **cloudflared** as a **DNS-over-HTTPS (DoH)** proxy.
-- Supports **multiple instances**, each on its own port (useful for different upstreams).
-- Designed to pair with Pi-hole, but works standalone too.
-
-**Links**
-
-- [GitHub](https://github.com/HomeSecExplorer/ansible-role-cloudflared)
-- [Galaxy](https://galaxy.ansible.com/ui/standalone/roles/HomeSecExplorer/cloudflared/)
 
 ---
 
@@ -71,8 +51,9 @@ This is the **official index** of Ansible roles maintained by **HomeSecExplorer*
 
 **What it does**
 
-- Hardens SSH server and client configuration based on **ssh-audit** recommendations.
-- Safe defaults, repeatable results, and a clean baseline for homelabs.
+- Hardens SSH server and client configurations based on [ssh-audit](https://github.com/jtesta/ssh-audit) recommendations.
+- Applies distribution-specific hardening profiles and cryptographic settings.
+- Supports host key management and optional SSH connection rate throttling where available.
 
 **Links**
 
@@ -92,10 +73,10 @@ This is the **official index** of Ansible roles maintained by **HomeSecExplorer*
 
 **What it does**
 
-- Enables automatic updates with sensible defaults:
-  - Debian/Ubuntu: `unattended-upgrades`
-  - Rocky Linux: `dnf-automatic`
-- Configurable schedule and reboot behavior.
+- Installs and configures automatic package updates.
+  - Debian and Ubuntu use `unattended-upgrades`.
+  - Rocky Linux uses `dnf-automatic`.
+- Supports configurable update schedules, reboot behavior, and notifications.
 
 **Links**
 
@@ -116,12 +97,41 @@ This is the **official index** of Ansible roles maintained by **HomeSecExplorer*
 **What it does**
 
 - Installs and configures **GitLab** using the official Omnibus packages.
-- Manages the main GitLab configuration (`gitlab.rb`) in a reproducible way.
-- Intended for homelabs and self-hosted setups.
+- Manages GitLab configuration (`gitlab.rb`) and optional self-signed certificates.
+- Automatically applies configuration changes and retries failed reconfigurations on subsequent runs.
 
 **Links**
 
 - [GitHub](https://github.com/HomeSecExplorer/ansible-role-gitlab)
 - [Galaxy](https://galaxy.ansible.com/ui/standalone/roles/HomeSecExplorer/gitlab/)
+
+---
+
+### cloudflared
+
+![Status](https://img.shields.io/badge/status-archived-red)
+[![Release](https://img.shields.io/github/v/release/HomeSecExplorer/ansible-role-cloudflared)](https://github.com/HomeSecExplorer/ansible-role-cloudflared/releases)
+
+> [!WARNING]
+> This role is archived and no longer maintained.
+>
+> Cloudflare removed the `proxy-dns` command in cloudflared
+> version `2026.2.0`, which this role depends on.
+>
+> The final release pins cloudflared to `2026.1.2` to allow
+> existing installations to migrate to an alternative solution.
+> New deployments are discouraged.
+>
+> [Official Cloudflare announcement](https://developers.cloudflare.com/changelog/post/2025-11-11-cloudflared-proxy-dns/)
+
+**What it does**
+
+- Installs and configures **cloudflared** as a DNS-over-HTTPS (DoH) proxy.
+- Supports multiple instances with individual listening ports and upstream resolvers.
+
+**Links**
+
+- [GitHub](https://github.com/HomeSecExplorer/ansible-role-cloudflared)
+- [Galaxy](https://galaxy.ansible.com/ui/standalone/roles/HomeSecExplorer/cloudflared/)
 
 ---
